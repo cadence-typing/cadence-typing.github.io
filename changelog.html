@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#F6F7F4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0B111B" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="brand/favicon.svg" type="image/svg+xml">
+  <link rel="alternate icon" href="brand/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+  <title>Changelog · Cadence</title>
+  <meta name="description" content="What changed in each Cadence development preview, alpha.1 to alpha.5.">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Cadence home">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 409 100" role="img" aria-labelledby="brand-title" focusable="false"><title id="brand-title">Cadence</title><path d="M86 20H36L20 36V64L36 80H70" fill="none" stroke="currentColor" stroke-width="16" stroke-linejoin="miter" stroke-miterlimit="10"/><rect x="52" y="36" width="24" height="28" class="accent"/><g transform="translate(124 33) scale(0.34)" fill="none" stroke="currentColor" stroke-width="22"><path transform="translate(0 0)" d="M78.3 21.7A40 40 0 1 0 78.3 78.3"/><path transform="translate(122 0)" d="M50 10A40 40 0 1 0 50 90A40 40 0 1 0 50 10M90 0V100"/><path transform="translate(244 0)" d="M50 10A40 40 0 1 0 50 90A40 40 0 1 0 50 10M90 -45V100"/><path transform="translate(366 0)" d="M10 50H90A40 40 0 1 0 78.3 78.3"/><path transform="translate(488 0)" d="M10 0V100M10 50A40 40 0 0 1 90 50V100"/><path transform="translate(610 0)" d="M78.3 21.7A40 40 0 1 0 78.3 78.3"/><path transform="translate(732 0)" d="M10 50H90A40 40 0 1 0 78.3 78.3"/></g></svg>
+    </a>
+    <nav class="site-nav" aria-label="Sections">
+      <ul>
+        <li><a href="index.html#session">Session</a></li>
+        <li><a href="index.html#principles">Principles</a></li>
+        <li><a href="index.html#assurance">Assurance</a></li>
+        <li><a href="index.html#status">Status</a></li>
+        <li><a href="changelog.html" aria-current="page">Changelog</a></li>
+      </ul>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle data-next="dark" aria-label="Switch to dark theme" hidden>
+      <svg data-icon="dark" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.6A8.7 8.7 0 0 1 9.4 3.5a8.7 8.7 0 1 0 11.1 11.1z"/></svg>
+      <svg data-icon="light" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg>
+      <span data-theme-label>Dark theme</span>
+    </button>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+  <div class="wrap section">
+    <div class="section__head">
+      <p class="eyebrow">Changelog</p>
+      <h1>What changed</h1>
+      <p>Development previews, newest first. Dates are release dates in UTC. Every build so far is unsigned and unqualified.</p>
+    </div>
+    <article class="entry" id="alpha.5">
+      <p class="eyebrow"><time datetime="2026-11-14">14 November 2026</time> · <a href="https://github.com/cadence-typing/cadence/releases/tag/v0.1.0-alpha.5">0.1.0-alpha.5</a></p>
+      <h2>A calmer flow, and results that say how you did</h2>
+      <ul><li>Switching windows or pasting now pauses practice and says why. Typing far past an error is refused with a hint instead of ending the session.</li><li>Esc opens the controls; <code>e</code> or Ctrl-C ends the session early and still shows the review. A one-line recap prints on exit.</li><li>The review shows accuracy, pace and corrections per track, the change since last time, and your most frequent slips.</li><li>Quieter screen: &ldquo;saved&rdquo; instead of a checkpoint counter, whole-number live stats, and prose that ends at a sentence or clause.</li><li>No schema change. Scores are computed as before.</li></ul>
+    </article>
+    <article class="entry" id="alpha.4">
+      <p class="eyebrow"><time datetime="2026-11-13">13 November 2026</time> · <a href="https://github.com/cadence-typing/cadence/releases/tag/v0.1.0-alpha.4">0.1.0-alpha.4</a></p>
+      <h2>Cadence learns from your mistakes</h2>
+      <ul><li>Every first attempt is recorded per key and per key pair, with timing that ignores pauses and corrections.</li><li>The words phase targets up to six weak letter pairs, but only when the error rate or slowness clears a stated threshold. Cold start is labelled.</li><li>Missed words return later in the session and again after 1, 3, 7, 14 and 30 days.</li><li>2,643 prose passages from 19 public-domain books plus original text. A passage typed in the last 200 sessions is not repeated while unseen ones remain.</li><li>Each session gets its own seed. <code>--seed</code> still overrides it.</li><li>Progress migrates to schema 3 on first launch. Alpha.3 cannot open it; back up first.</li></ul>
+    </article>
+    <article class="entry" id="alpha.3">
+      <p class="eyebrow"><time datetime="2026-10-19">19 October 2026</time> · <a href="https://github.com/cadence-typing/cadence/releases/tag/v0.1.0-alpha.3">0.1.0-alpha.3</a></p>
+      <h2>Smooth native text, bigger results</h2>
+      <ul><li>The bitmap lettering is gone. Cadence asks your terminal for double-size text in its own font, and falls back to ordinary centred text if that is unsupported.</li><li>The review leads with two large tiles: correct speed and first-pass accuracy. Keypad-only sessions show correct digits per minute.</li><li>Accuracy aggregates positions and cannot round an error up to 100.0%.</li></ul>
+    </article>
+    <article class="entry" id="alpha.2">
+      <p class="eyebrow"><time datetime="2026-10-19">19 October 2026</time> · <a href="https://github.com/cadence-typing/cadence/releases/tag/v0.1.0-alpha.2">0.1.0-alpha.2</a></p>
+      <h2>A visual refresh</h2>
+      <ul><li>Centred landing page, a visible session route, result cards between phases and a per-track review.</li><li>A segmented status line with mode, phase, accuracy, speed, time and save state.</li><li>F2 cycles text size. Below 60×18, practice pauses until you press Esc.</li></ul>
+    </article>
+    <article class="entry" id="alpha.1">
+      <p class="eyebrow"><time datetime="2026-10-18">18 October 2026</time> · <a href="https://github.com/cadence-typing/cadence/releases/tag/v0.1.0-alpha.1">0.1.0-alpha.1</a></p>
+      <h2>First feedback build</h2>
+      <ul><li>The 15-minute plan, shorter presets and single-track practice for words, number row, numpad and prose.</li><li>First-attempt errors survive correction; attempt accuracy is reported separately.</li><li>Local progress with last-checkpoint recovery, a writer lock, SQLite backup and JSON export.</li><li>A static Linux x86_64 binary. Unsigned, with a cold-start word list and no adaptation.</li></ul>
+    </article>
+  </div>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <p>Cadence is an unsigned development preview. Source and issues: <a href="https://github.com/cadence-typing/cadence">github.com/cadence-typing/cadence</a>.</p>
+    <p>This site sets no cookies, loads no third-party resources and runs no analytics. Licence: Apache-2.0 or MIT.</p>
+  </div>
+</footer>
+<script>
+/* The page is complete without this script. It adds one behaviour: a per-page colour-scheme toggle.
+   The system preference is the default; an explicit choice lasts for this page view only.
+   Nothing is stored, sent or loaded. */
+(() => {
+  'use strict';
+  const root = document.documentElement;
+  const button = document.querySelector('[data-theme-toggle]');
+  const label = button && button.querySelector('[data-theme-label]');
+  if (!button || !label || typeof window.matchMedia !== 'function') return;
+  const scheme = window.matchMedia('(prefers-color-scheme: dark)');
+  const override = () => root.getAttribute('data-theme');
+  const isDark = () => (override() ? override() === 'dark' : scheme.matches);
+  const sync = () => {
+    const next = isDark() ? 'light' : 'dark';
+    button.dataset.next = next;
+    button.setAttribute('aria-label', `Switch to ${next} theme`);
+    label.textContent = `${next[0].toUpperCase()}${next.slice(1)} theme`;
+  };
+  button.addEventListener('click', () => { root.setAttribute('data-theme', isDark() ? 'light' : 'dark'); sync(); });
+  if (typeof scheme.addEventListener === 'function') scheme.addEventListener('change', () => { if (!override()) sync(); });
+  button.hidden = false;
+  sync();
+})();
+</script>
+</body>
+</html>
