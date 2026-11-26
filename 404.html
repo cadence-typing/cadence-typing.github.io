@@ -22,11 +22,10 @@
     .mark { display: block; width: 56px; height: 56px; margin-bottom: 28px; color: var(--ink); }
     .mark .accent { fill: var(--accent); }
     .eyebrow { margin: 0 0 14px; font: 600 0.8125rem/1.4 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
-    h1 { margin: 0 0 16px; font-size: clamp(1.75rem, 1.35rem + 1.7vw, 2.6rem); font-weight: 600; line-height: 1.08; letter-spacing: -0.02em; }
+    h1 { margin: 0 0 16px; font-size: clamp(2rem, 1.4rem + 3vw, 3rem); font-weight: 600; line-height: 1.06; letter-spacing: -0.03em; }
     p { margin: 0; }
-    pre { margin: 16px 0 0; padding: 12px 14px; white-space: pre-wrap; overflow-wrap: anywhere; border: 1px solid var(--muted); font: 400 0.875rem/1.6 var(--mono); }
-    a.back { display: inline-flex; align-items: center; min-height: 48px; margin-top: 24px; padding: 0 20px; border: 1px solid var(--ink); border-radius: 2px; color: var(--ink); font-weight: 600; text-decoration: none; }
-    a.back:hover, a.back:focus-visible { text-decoration: underline; text-underline-offset: 0.3em; }
+    .links { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 16px; }
+    .links a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; font-weight: 600; text-underline-offset: 0.18em; }
     :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
   </style>
 </head>
@@ -35,9 +34,8 @@
     <svg class="mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-labelledby="mark-title" focusable="false"><title id="mark-title">Cadence</title><path d="M86 20H36L20 36V64L36 80H70" fill="none" stroke="currentColor" stroke-width="16" stroke-linejoin="miter" stroke-miterlimit="10"/><rect x="52" y="36" width="24" height="28" class="accent"/></svg>
     <p class="eyebrow">404 · Page not found</p>
     <h1>No page at this address.</h1>
-    <p>This site is a short overview of Cadence, a typing trainer for the Linux terminal, plus a changelog and the install script.</p>
-    <pre><code>curl -fsSL https://cadence-typing.github.io/install.sh | sh</code></pre>
-    <a class="back" href="https://cadence-typing.github.io/">Go to the Cadence overview</a>
+    <p>Cadence is an offline typing trainer for the Linux terminal. This site has an install page and a changelog.</p>
+    <p class="links"><a href="https://cadence-typing.github.io/">Home and install</a><a href="https://cadence-typing.github.io/changelog.html">Changelog</a><a href="https://github.com/cadence-typing/cadence">Source</a></p>
   </main>
 </body>
 </html>

@@ -11,7 +11,7 @@
   <link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
   <link rel="stylesheet" href="styles.css">
   <title>Changelog · Cadence</title>
-  <meta name="description" content="What changed in each Cadence development preview, alpha.1 to alpha.5.">
+  <meta name="description" content="The main changes in each Cadence release, newest first.">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -21,86 +21,126 @@
     <a class="brand" href="index.html" aria-label="Cadence home">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 409 100" role="img" aria-labelledby="brand-title" focusable="false"><title id="brand-title">Cadence</title><path d="M86 20H36L20 36V64L36 80H70" fill="none" stroke="currentColor" stroke-width="16" stroke-linejoin="miter" stroke-miterlimit="10"/><rect x="52" y="36" width="24" height="28" class="accent"/><g transform="translate(124 33) scale(0.34)" fill="none" stroke="currentColor" stroke-width="22"><path transform="translate(0 0)" d="M78.3 21.7A40 40 0 1 0 78.3 78.3"/><path transform="translate(122 0)" d="M50 10A40 40 0 1 0 50 90A40 40 0 1 0 50 10M90 0V100"/><path transform="translate(244 0)" d="M50 10A40 40 0 1 0 50 90A40 40 0 1 0 50 10M90 -45V100"/><path transform="translate(366 0)" d="M10 50H90A40 40 0 1 0 78.3 78.3"/><path transform="translate(488 0)" d="M10 0V100M10 50A40 40 0 0 1 90 50V100"/><path transform="translate(610 0)" d="M78.3 21.7A40 40 0 1 0 78.3 78.3"/><path transform="translate(732 0)" d="M10 50H90A40 40 0 1 0 78.3 78.3"/></g></svg>
     </a>
-    <nav class="site-nav" aria-label="Sections">
-      <ul>
-        <li><a href="index.html#session">Session</a></li>
-        <li><a href="index.html#principles">Principles</a></li>
-        <li><a href="index.html#assurance">Assurance</a></li>
-        <li><a href="index.html#status">Status</a></li>
-        <li><a href="changelog.html" aria-current="page">Changelog</a></li>
-      </ul>
+    <nav class="site-nav" aria-label="Site">
+      <a href="index.html#install">Install</a>
+      <a href="changelog.html" aria-current="page">Changelog</a>
+      <a href="https://github.com/cadence-typing/cadence#readme">Docs</a>
+      <a href="https://github.com/cadence-typing/cadence">GitHub</a>
     </nav>
-    <button class="theme-toggle" type="button" data-theme-toggle data-next="dark" aria-label="Switch to dark theme" hidden>
-      <svg data-icon="dark" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.6A8.7 8.7 0 0 1 9.4 3.5a8.7 8.7 0 1 0 11.1 11.1z"/></svg>
-      <svg data-icon="light" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg>
-      <span data-theme-label>Dark theme</span>
-    </button>
   </div>
 </header>
-<main id="main" tabindex="-1">
-  <div class="wrap section">
-    <div class="section__head">
-      <p class="eyebrow">Changelog</p>
-      <h1>What changed</h1>
-      <p>Development previews, newest first. Dates are release dates in UTC. Every build so far is unsigned and unqualified.</p>
-    </div>
-    <article class="entry" id="alpha.5">
-      <p class="eyebrow"><time datetime="2026-11-14">14 November 2026</time> · <a href="https://github.com/cadence-typing/cadence/releases/tag/v0.1.0-alpha.5">0.1.0-alpha.5</a></p>
-      <h2>A calmer flow, and results that say how you did</h2>
-      <ul><li>Switching windows or pasting now pauses practice and says why. Typing far past an error is refused with a hint instead of ending the session.</li><li>Esc opens the controls; <code>e</code> or Ctrl-C ends the session early and still shows the review. A one-line recap prints on exit.</li><li>The review shows accuracy, pace and corrections per track, the change since last time, and your most frequent slips.</li><li>Quieter screen: &ldquo;saved&rdquo; instead of a checkpoint counter, whole-number live stats, and prose that ends at a sentence or clause.</li><li>No schema change. Scores are computed as before.</li></ul>
-    </article>
-    <article class="entry" id="alpha.4">
-      <p class="eyebrow"><time datetime="2026-11-13">13 November 2026</time> · <a href="https://github.com/cadence-typing/cadence/releases/tag/v0.1.0-alpha.4">0.1.0-alpha.4</a></p>
-      <h2>Cadence learns from your mistakes</h2>
-      <ul><li>Every first attempt is recorded per key and per key pair, with timing that ignores pauses and corrections.</li><li>The words phase targets up to six weak letter pairs, but only when the error rate or slowness clears a stated threshold. Cold start is labelled.</li><li>Missed words return later in the session and again after 1, 3, 7, 14 and 30 days.</li><li>2,643 prose passages from 19 public-domain books plus original text. A passage typed in the last 200 sessions is not repeated while unseen ones remain.</li><li>Each session gets its own seed. <code>--seed</code> still overrides it.</li><li>Progress migrates to schema 3 on first launch. Alpha.3 cannot open it; back up first.</li></ul>
-    </article>
-    <article class="entry" id="alpha.3">
-      <p class="eyebrow"><time datetime="2026-10-19">19 October 2026</time> · <a href="https://github.com/cadence-typing/cadence/releases/tag/v0.1.0-alpha.3">0.1.0-alpha.3</a></p>
-      <h2>Smooth native text, bigger results</h2>
-      <ul><li>The bitmap lettering is gone. Cadence asks your terminal for double-size text in its own font, and falls back to ordinary centred text if that is unsupported.</li><li>The review leads with two large tiles: correct speed and first-pass accuracy. Keypad-only sessions show correct digits per minute.</li><li>Accuracy aggregates positions and cannot round an error up to 100.0%.</li></ul>
-    </article>
-    <article class="entry" id="alpha.2">
-      <p class="eyebrow"><time datetime="2026-10-19">19 October 2026</time> · <a href="https://github.com/cadence-typing/cadence/releases/tag/v0.1.0-alpha.2">0.1.0-alpha.2</a></p>
-      <h2>A visual refresh</h2>
-      <ul><li>Centred landing page, a visible session route, result cards between phases and a per-track review.</li><li>A segmented status line with mode, phase, accuracy, speed, time and save state.</li><li>F2 cycles text size. Below 60×18, practice pauses until you press Esc.</li></ul>
-    </article>
-    <article class="entry" id="alpha.1">
-      <p class="eyebrow"><time datetime="2026-10-18">18 October 2026</time> · <a href="https://github.com/cadence-typing/cadence/releases/tag/v0.1.0-alpha.1">0.1.0-alpha.1</a></p>
-      <h2>First feedback build</h2>
-      <ul><li>The 15-minute plan, shorter presets and single-track practice for words, number row, numpad and prose.</li><li>First-attempt errors survive correction; attempt accuracy is reported separately.</li><li>Local progress with last-checkpoint recovery, a writer lock, SQLite backup and JSON export.</li><li>A static Linux x86_64 binary. Unsigned, with a cold-start word list and no adaptation.</li></ul>
-    </article>
-  </div>
+
+<main id="main" class="wrap" tabindex="-1">
+
+  <section class="stack">
+    <h1>Changelog</h1>
+    <p class="lede">The main changes in each release, newest first. Every release so far is an unsigned development preview for Linux x86_64, including WSL2. Complete notes are in <a href="https://github.com/cadence-typing/cadence/blob/main/CHANGELOG.md">CHANGELOG.md</a>; downloads and checksums are on the <a href="https://github.com/cadence-typing/cadence/releases">releases page</a>.</p>
+  </section>
+
+  <section class="entry" id="beta.2">
+    <p class="eyebrow"><time datetime="2026-11-26">26 November 2026</time> · <a href="https://github.com/cadence-typing/cadence/releases/tag/v0.1.0-beta.2">0.1.0-beta.2</a></p>
+    <h2>A headless driver with replay</h2>
+    <ul>
+      <li><code>cadence headless --stdio</code> drives the same reducer and renderer as the terminal app over NDJSON, for tools and tests; practice itself is unchanged. Sessions recorded this way never count toward your history.</li>
+      <li>A repeated request never applies twice; reused or expired ids and stale revisions are refused with stable error codes.</li>
+      <li><code>capture</code> returns the screen as cells, styles and cursor from the live renderer; barriers wait for every job a request started and, if asked, for the save.</li>
+      <li><code>--record</code> writes a trace (practice text sealed by digest), and <code>cadence replay --read-only</code> reports the first line where a build diverges.</li>
+    </ul>
+  </section>
+
+  <section class="entry" id="beta.1">
+    <p class="eyebrow"><time datetime="2026-11-26">26 November 2026</time> · <a href="https://github.com/cadence-typing/cadence/releases/tag/v0.1.0-beta.1">0.1.0-beta.1</a></p>
+    <h2>Pace goals, transfer probes and a vetted word pack</h2>
+    <ul>
+      <li>Each typing track has a pace goal from your own qualifying blocks. It rises at most 3% after clean blocks over several sessions and falls at most 5% after a sloppy block.</li>
+      <li>After every seventh completed session with prose, a 2-minute transfer probe on unseen text measures how your skill carries over, compared only with your previous comparable probe.</li>
+      <li>The word pack is vetted: 22,000 dictionary words without abbreviations, profanity or reviewed slurs.</li>
+      <li>Store schema 5. Migration is automatic; alpha.7 cannot open a schema-5 profile, so back up before downgrading.</li>
+    </ul>
+  </section>
+
+  <section class="entry" id="alpha.7">
+    <p class="eyebrow"><time datetime="2026-11-26">26 November 2026</time> · <a href="https://github.com/cadence-typing/cadence/releases/tag/v0.1.0-alpha.7">0.1.0-alpha.7</a></p>
+    <h2>Deliberate practice in every phase</h2>
+    <ul>
+      <li>The number row and the numpad each target their own weak digits and digit pairs; a missed entry comes back once, later in the same phase.</li>
+      <li>Warm-up checks familiar words you have recovered; a word missed in warm-up returns in the words phase.</li>
+      <li>The last minute is a typed closing review of this session&rsquo;s misses, with its own results row that never enters the headline.</li>
+      <li>Every repeat is labelled, and the start screen and results say what each phase targeted.</li>
+      <li>Days follow your local calendar; <code>--utc-offset +HH:MM</code> overrides the detected zone.</li>
+      <li>Store schema 4. Migration is automatic; alpha.6 cannot open a schema-4 profile, so back up before downgrading. Plans for a given seed differ from alpha.6.</li>
+    </ul>
+  </section>
+
+  <section class="entry" id="alpha.6">
+    <p class="eyebrow"><time datetime="2026-11-26">26 November 2026</time> · <a href="https://github.com/cadence-typing/cadence/releases/tag/v0.1.0-alpha.6">0.1.0-alpha.6</a></p>
+    <h2>Proved practice decisions</h2>
+    <ul>
+      <li>One-line install: <code>curl -fsSL https://cadence-typing.github.io/install.sh | sh</code>. It verifies the release checksum, installs for the current user only, never uses <code>sudo</code> and never touches your practice history.</li>
+      <li>Practice decisions (phase split, word choice, quotas, the review ladder, labels, the learner&rsquo;s focus) are now proved kernel functions that the app calls.</li>
+      <li>Releases are built in public CI from a version tag: the quality gate, two clean builds that must produce identical checksums, and the Lean proof gate.</li>
+      <li>A slow save no longer ends the session: practice pauses and resumes by itself when the save completes.</li>
+      <li>No schema change. Plans for a given seed differ from alpha.5.</li>
+    </ul>
+  </section>
+
+  <section class="entry" id="alpha.5">
+    <p class="eyebrow"><time datetime="2026-11-14">14 November 2026</time> · <a href="https://github.com/cadence-typing/cadence/releases/tag/v0.1.0-alpha.5">0.1.0-alpha.5</a></p>
+    <h2>Calm flow and honest results</h2>
+    <ul>
+      <li>Switching windows or pasting pauses practice and says why, instead of invalidating the session. A paste inserts nothing.</li>
+      <li>End early and still see your results: <code>e</code> in the pause controls or Ctrl-C during practice opens the review, and the session is saved as unfinished.</li>
+      <li>The review shows per-track accuracy, pace, corrections and the change since your last comparable session, plus your most frequent slips.</li>
+      <li>Quieter chrome; <code>--theme dark|light|terminal</code>. No schema change.</li>
+    </ul>
+  </section>
+
+  <section class="entry" id="alpha.4">
+    <p class="eyebrow"><time datetime="2026-11-13">13 November 2026</time> · <a href="https://github.com/cadence-typing/cadence/releases/tag/v0.1.0-alpha.4">0.1.0-alpha.4</a></p>
+    <h2>Learning from mistakes</h2>
+    <ul>
+      <li>Every first attempt is recorded per key and key transition, with clean inter-key timing. A corrected mistake stays an error.</li>
+      <li>The words phase targets up to six weak transitions once evidence clears explicit thresholds. Missed words return later in the session and then on a 1/3/7/14/30-day review ladder.</li>
+      <li>Prose grew to 2,643 passages from 19 public-domain books plus original passages.</li>
+      <li>Store schema 3. Migration is automatic; alpha.3 cannot open a schema-3 profile, so back up before downgrading.</li>
+    </ul>
+  </section>
+
+  <section class="entry" id="alpha.3">
+    <p class="eyebrow"><time datetime="2026-10-19">19 October 2026</time> · <a href="https://github.com/cadence-typing/cadence/releases/tag/v0.1.0-alpha.3">0.1.0-alpha.3</a></p>
+    <h2>Smooth text and session headlines</h2>
+    <ul>
+      <li>Native 2× terminal text replaces bitmap lettering, with a fallback to centred normal text.</li>
+      <li>Large correct-speed and first-pass accuracy tiles on the review. Accuracy never rounds an error up to 100.0%.</li>
+    </ul>
+  </section>
+
+  <section class="entry" id="alpha.2">
+    <p class="eyebrow"><time datetime="2026-10-19">19 October 2026</time> · <a href="https://github.com/cadence-typing/cadence/releases/tag/v0.1.0-alpha.2">0.1.0-alpha.2</a></p>
+    <h2>Visual focus</h2>
+    <ul>
+      <li>Centred landing, session route, between-phase cards and per-track review; a segmented modeline.</li>
+      <li>F2 and <code>--text-size auto|large|normal</code>. Below 60×18, practice pauses.</li>
+    </ul>
+  </section>
+
+  <section class="entry" id="alpha.1">
+    <p class="eyebrow"><time datetime="2026-10-18">18 October 2026</time> · <a href="https://github.com/cadence-typing/cadence/releases/tag/v0.1.0-alpha.1">0.1.0-alpha.1</a></p>
+    <h2>First static Linux build</h2>
+    <ul>
+      <li>A 15-minute guided session with warm-up, words, number row, numpad and prose; shorter presets and single-track practice.</li>
+      <li>First-attempt errors survive correction; hesitation counts as active time, pauses and transitions do not.</li>
+      <li>Local SQLite progress with checkpoint recovery, <code>backup</code> and <code>export</code>.</li>
+      <li>A statically linked musl binary with embedded content.</li>
+    </ul>
+  </section>
+
 </main>
+
 <footer class="site-foot">
   <div class="wrap">
-    <p>Cadence is an unsigned development preview. Source and issues: <a href="https://github.com/cadence-typing/cadence">github.com/cadence-typing/cadence</a>.</p>
-    <p>This site sets no cookies, loads no third-party resources and runs no analytics. Licence: Apache-2.0 or MIT.</p>
+    <p>Apache-2.0 or MIT · <a href="https://github.com/cadence-typing/cadence">Source</a> · <a href="changelog.html">Changelog</a> · <a href="https://github.com/cadence-typing/cadence/releases">Releases</a>. This site sets no cookies and loads nothing from third parties.</p>
   </div>
 </footer>
-<script>
-/* The page is complete without this script. It adds one behaviour: a per-page colour-scheme toggle.
-   The system preference is the default; an explicit choice lasts for this page view only.
-   Nothing is stored, sent or loaded. */
-(() => {
-  'use strict';
-  const root = document.documentElement;
-  const button = document.querySelector('[data-theme-toggle]');
-  const label = button && button.querySelector('[data-theme-label]');
-  if (!button || !label || typeof window.matchMedia !== 'function') return;
-  const scheme = window.matchMedia('(prefers-color-scheme: dark)');
-  const override = () => root.getAttribute('data-theme');
-  const isDark = () => (override() ? override() === 'dark' : scheme.matches);
-  const sync = () => {
-    const next = isDark() ? 'light' : 'dark';
-    button.dataset.next = next;
-    button.setAttribute('aria-label', `Switch to ${next} theme`);
-    label.textContent = `${next[0].toUpperCase()}${next.slice(1)} theme`;
-  };
-  button.addEventListener('click', () => { root.setAttribute('data-theme', isDark() ? 'light' : 'dark'); sync(); });
-  if (typeof scheme.addEventListener === 'function') scheme.addEventListener('change', () => { if (!override()) sync(); });
-  button.hidden = false;
-  sync();
-})();
-</script>
 </body>
 </html>

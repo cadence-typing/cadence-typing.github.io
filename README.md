@@ -2,14 +2,14 @@
 
 Public website for [Cadence](https://github.com/cadence-typing/cadence), an offline, Linux-native typing trainer. Published at https://cadence-typing.github.io.
 
-Static HTML and CSS. No build step, no framework, no analytics, no third-party requests. The only script is a small inline colour-scheme toggle; the pages work without it.
+Static HTML and CSS. No build step, no framework, no script, no analytics, no third-party requests. Light and dark follow the system colour scheme.
 
 ## Files
 
 | Path | Purpose |
 |---|---|
-| `index.html` | Overview: install command, daily session, principles, assurance, status, links |
-| `changelog.html` | Development previews alpha.1 to alpha.5 |
+| `index.html` | One-line pitch, install block (with manual checksum verification), three short points, links |
+| `changelog.html` | Main changes per release; links to the full `CHANGELOG.md` and the releases page |
 | `404.html` | Self-contained not-found page |
 | `styles.css` | Shared stylesheet (system fonts, light and dark) |
 | `brand/` | Logo mark and wordmark (light and dark SVGs), favicon, touch icon |
@@ -32,6 +32,6 @@ The daily run means a change to `install.sh` on the main repo's `main` branch go
 
 ## Editing
 
-Edit the HTML and CSS directly. To preview, open `index.html` in a browser or run `python3 -m http.server`. Keep the copy consistent with `STATUS.md` in the main repo: do not claim more than it does, and mark unfinished work as unfinished.
+Edit the HTML and CSS directly. To preview, open `index.html` in a browser or run `python3 -m http.server`. Keep the copy consistent with the README, `CHANGELOG.md` and `STATUS.md` in the main repo: do not claim more than they do.
 
-The terminal mocks on the home page are hand-built HTML that follow the alpha.5 screens. Update them when the real layout changes.
+The home page names no version: the install script and the manual commands resolve the newest release themselves. When a release is published, add its entry to `changelog.html`.

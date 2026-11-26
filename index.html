@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" id="top">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,11 +11,11 @@
   <link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
   <link rel="stylesheet" href="styles.css">
   <title>Cadence: a typing trainer for your terminal</title>
-  <meta name="description" content="Cadence is an offline, Linux-native typing trainer: one guided 15-minute session a day covering words, the number row, the numpad and prose. Unsigned development preview.">
+  <meta name="description" content="Cadence is an offline typing trainer for the Linux terminal: a guided 15-minute session, honest scoring and a proved scoring kernel. Unsigned development preview for Linux x86_64 and WSL2.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Cadence">
   <meta property="og:title" content="Cadence: a typing trainer for your terminal">
-  <meta property="og:description" content="Offline and local. A guided 15-minute daily session. Corrections are never forgiven in the score. Unsigned development preview for Linux x86_64 and WSL2.">
+  <meta property="og:description" content="Cadence is an offline typing trainer for the Linux terminal: a guided 15-minute session, honest scoring and a proved scoring kernel. Unsigned development preview for Linux x86_64 and WSL2.">
   <meta name="twitter:card" content="summary">
 </head>
 <body>
@@ -26,273 +26,70 @@
     <a class="brand" href="index.html" aria-label="Cadence home">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 409 100" role="img" aria-labelledby="brand-title" focusable="false"><title id="brand-title">Cadence</title><path d="M86 20H36L20 36V64L36 80H70" fill="none" stroke="currentColor" stroke-width="16" stroke-linejoin="miter" stroke-miterlimit="10"/><rect x="52" y="36" width="24" height="28" class="accent"/><g transform="translate(124 33) scale(0.34)" fill="none" stroke="currentColor" stroke-width="22"><path transform="translate(0 0)" d="M78.3 21.7A40 40 0 1 0 78.3 78.3"/><path transform="translate(122 0)" d="M50 10A40 40 0 1 0 50 90A40 40 0 1 0 50 10M90 0V100"/><path transform="translate(244 0)" d="M50 10A40 40 0 1 0 50 90A40 40 0 1 0 50 10M90 -45V100"/><path transform="translate(366 0)" d="M10 50H90A40 40 0 1 0 78.3 78.3"/><path transform="translate(488 0)" d="M10 0V100M10 50A40 40 0 0 1 90 50V100"/><path transform="translate(610 0)" d="M78.3 21.7A40 40 0 1 0 78.3 78.3"/><path transform="translate(732 0)" d="M10 50H90A40 40 0 1 0 78.3 78.3"/></g></svg>
     </a>
-    <nav class="site-nav" aria-label="Sections">
-      <ul>
-        <li><a href="index.html#session">Session</a></li>
-        <li><a href="index.html#principles">Principles</a></li>
-        <li><a href="index.html#assurance">Assurance</a></li>
-        <li><a href="index.html#status">Status</a></li>
-        <li><a href="changelog.html">Changelog</a></li>
-      </ul>
+    <nav class="site-nav" aria-label="Site">
+      <a href="index.html#install">Install</a>
+      <a href="changelog.html">Changelog</a>
+      <a href="https://github.com/cadence-typing/cadence#readme">Docs</a>
+      <a href="https://github.com/cadence-typing/cadence">GitHub</a>
     </nav>
-    <button class="theme-toggle" type="button" data-theme-toggle data-next="dark" aria-label="Switch to dark theme" hidden>
-      <svg data-icon="dark" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.6A8.7 8.7 0 0 1 9.4 3.5a8.7 8.7 0 1 0 11.1 11.1z"/></svg>
-      <svg data-icon="light" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg>
-      <span data-theme-label>Dark theme</span>
-    </button>
   </div>
 </header>
 
-<main id="main" tabindex="-1">
+<main id="main" class="wrap" tabindex="-1">
 
-  <section class="hero wrap" aria-labelledby="hero-title">
-    <div class="hero__copy">
-      <p><span class="chip">Development preview · alpha.5</span></p>
-      <h1 id="hero-title">Fifteen minutes of typing practice, in your terminal.</h1>
-      <p class="lede">Cadence is an offline typing trainer for Linux. One guided session a day: words chosen from your own slips, the number row, the numpad and prose. A mistake you correct is still a mistake in the score.</p>
-      <div class="install">
-        <p class="eyebrow">Install</p>
+  <section class="stack" aria-labelledby="pitch">
+    <p class="eyebrow eyebrow--status">Unsigned development preview</p>
+    <h1 id="pitch">Fifteen honest minutes of typing practice a day, in your Linux terminal.</h1>
+    <p class="lede">Cadence is an offline typing trainer. Run <code>cadence</code>, press Enter, and it walks you through a guided session: a warm-up, adaptive words, the number row, the numpad and real prose. It works without an account, a network connection or telemetry.</p>
+  </section>
+
+  <section class="stack" id="install" aria-labelledby="install-title">
+    <p class="eyebrow">Linux x86_64 / WSL2</p>
+    <h2 id="install-title">Install</h2>
 <pre class="cmd"><code><span class="p">$ </span>curl -fsSL https://cadence-typing.github.io/install.sh | sh</code></pre>
-        <details class="verify">
-          <summary>Verify first: download, read, then run</summary>
-          <div>
-<pre class="cmd"><code><span class="p">$ </span>curl -fsSLo install.sh https://cadence-typing.github.io/install.sh
-<span class="p">$ </span>less install.sh
-<span class="p">$ </span>sh install.sh</code></pre>
-            <p class="small">The site republishes <code>install.sh</code> from the <a href="https://github.com/cadence-typing/cadence">main repository</a> every day. You can also take the tarball and <code>SHA256SUMS</code> from a <a href="https://github.com/cadence-typing/cadence/releases">GitHub prerelease</a>. Checksums detect changed bytes; they are not signatures.</p>
-          </div>
-        </details>
+    <p>The script downloads the newest release from GitHub and checks it against the release&rsquo;s <code>SHA256SUMS</code>. It installs to <code>~/.local/lib/cadence/</code> and links <code>~/.local/bin/cadence</code>. It never uses <code>sudo</code> and never touches your practice history. Then run <code>cadence</code> in a terminal of at least 60×18.</p>
+    <p class="actions"><a href="https://github.com/cadence-typing/cadence/releases">Release notes and checksums ↗</a><a href="install.sh">Read the script</a></p>
+    <details>
+      <summary>Download and verify it yourself</summary>
+      <div>
+<pre class="cmd"><code><span class="p">$ </span>tag=$(curl -fsSL 'https://api.github.com/repos/cadence-typing/cadence/releases?per_page=1' | sed -n 's/^ *"tag_name": *"\([^"]*\)".*/\1/p')
+<span class="p">$ </span>base=https://github.com/cadence-typing/cadence/releases/download/$tag
+<span class="p">$ </span>curl -fsSL -O "$base/cadence-${tag#v}-x86_64-unknown-linux-musl.tar.gz" -O "$base/SHA256SUMS"
+<span class="p">$ </span>sha256sum --check --ignore-missing SHA256SUMS
+<span class="p">$ </span>tar -xzf "cadence-${tag#v}-x86_64-unknown-linux-musl.tar.gz"
+<span class="p">$ </span>"./cadence-${tag#v}-x86_64-unknown-linux-musl/cadence"</code></pre>
+        <p class="small">The first line asks GitHub for the newest release tag; you can set <code>tag</code> by hand from the <a href="https://github.com/cadence-typing/cadence/releases">releases page</a> instead. Checksums detect corrupted or altered downloads; they are not signatures. To remove an install made by the script: <code>sh install.sh --uninstall</code> (it keeps your history).</p>
       </div>
-      <p class="small">Linux x86_64 and WSL2. Terminal at least 60×18. No Nerd Font needed. Unsigned development preview; see <a href="#status">Status</a>.</p>
-    </div>
-
-    <div>
-      <div class="term-wrap"><div class="term" role="img" aria-label="Mock of the Cadence practice screen: warm-up phase, a line of words with one mistyped letter highlighted, and a status bar showing phase, corrections, pace, accuracy and time left."><pre aria-hidden="true">  <span class="mint">● warm-up</span><span class="dim">  ○ words  ○ number row  ○ numpad  ○ prose  ○ review</span>     
-<span class="faint">────────────────────────────────────────────────────────────────────</span>
-                                                                    
-                                                                    
-                                                                    
-                                                                    
-        then six returned f<span class="err">x</span><span class="dim">rther leading clean pass mexico</span>         
-                                                                    
-                                                                    
-                                                                    
-                                                                    
-                  <span class="err">Correction needed · expected ‘u’</span>                  
-               <span class="dim">Follow the caret · Backspace corrects</span>                
-                                                                    
-<span class="bar"><span class="mintbg"> TYPE </span> warm-up<span class="dim"> │ </span>phase 1/5<span class="dim"> │ </span>fix 1<span class="dim"> │ </span>22 WPM<span class="dim"> │ </span>acc 94<span class="dim"> │ </span>0:41<span class="dim"> │ </span><span class="mint">saved</span> </span>
-<span class="dim"> Esc pause  Ctrl-C end &amp; review  F2 text size</span>                       </pre></div></div>
-      <p class="term-cap">The practice screen, drawn in HTML to match the alpha.5 layout. The typed text is an example. Corrected slips stay in the first-pass score.</p>
-    </div>
+    </details>
   </section>
 
-  <div class="strap"><p class="wrap">Local progress. Honest timing. No account.</p></div>
-
-  <section class="section" id="session" aria-labelledby="session-title">
-    <div class="wrap">
-      <div class="section__head">
-        <p class="eyebrow">The daily session</p>
-        <h2 id="session-title">One plan, 900 seconds.</h2>
-        <p>Run <code>cadence</code>, press Enter, practise. Of the 900 seconds, 840 are typing and 60 are a review you can dismiss.</p>
-      </div>
-      <div class="two">
-        <div class="plan">
-          <div class="plan__head"><p class="eyebrow">Default plan</p><p class="eyebrow">15:00 allocated</p></div>
-          <ol>
-            <li><span class="n">1</span><span><b>Warm-up</b></span><span class="t">1:00</span><span class="d">Familiar words at an easy pace.</span></li>
-            <li><span class="n">2</span><span><b>Words</b><span class="adapt">adaptive</span></span><span class="t">5:00</span><span class="d">Common words that contain your recent weak letter pairs, plus missed words coming back for review.</span></li>
-            <li><span class="n">3</span><span><b>Number row</b></span><span class="t">2:00</span><span class="d">Digits in the top row. A fixed drill, not yet adapted.</span></li>
-            <li><span class="n">4</span><span><b>Numpad</b></span><span class="t">3:00</span><span class="d">Digit strings, submitted with Enter. Leading zeros are kept. Fixed drill, not yet adapted.</span></li>
-            <li><span class="n">5</span><span><b>Prose</b></span><span class="t">3:00</span><span class="d">Passages from public-domain books and original text, ending at a sentence or clause.</span></li>
-            <li><span class="n">6</span><span><b>Review</b></span><span class="t">1:00</span><span class="d">Speed, first-pass accuracy, your most frequent slips.</span></li>
-          </ol>
-          <p class="plan__foot">Shorter presets exist (<code>--minutes 5</code>), as do single tracks (<code>--track numpad</code>).</p>
-        </div>
-        <div>
-          <ul class="facts">
-            <li><b>First-attempt errors count.</b> Each key is judged on the first try. Backspace fixes the text, not the score, and the results screen says so: &ldquo;Mistakes stay counted&rdquo;.</li>
-            <li><b>The clock is honest.</b> It starts on your first key. Hesitating is practice time. Explicit pauses and the screens between phases are not.</li>
-            <li><b>Slips can&rsquo;t ruin a session.</b> Switching windows or pasting pauses it and says why. Esc then <code>e</code> ends it early and still shows the review; the session is saved as unfinished.</li>
-            <li><b>The review says how you did.</b> Accuracy, pace and corrections for each track, and the change since the last session that had that track.</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="two" style="margin-top:56px">
-        <div class="term-wrap"><div class="term" role="img" aria-label="Mock of the Cadence start screen: the 15-minute plan with the six phases and their durations, and a Begin session prompt."><pre aria-hidden="true"><span class="bar"><span class="mint"> DAILY PRACTICE</span><span class="dim">                                  0.1.0-alpha.5</span>      </span>
-<span class="faint">────────────────────────────────────────────────────────────────────</span>
-                                                                    
-                              <span class="mintb">cadence</span>                               
-                                                                    
-                  Make room for a little practice.                  
-              <span class="dim">15:00 allocated · practice at your pace</span>               
-                                                                    
-   <span class="dim">○ warm-up  ○ words  ○ number row  ○ numpad  ○ prose  ○ review</span>    
-   <span class="dim">  1:00       5:00       2:00         3:00       3:00      1:00</span>   
-                                                                    
-                         <span class="dim">UP FIRST · </span><span class="mint">warm-up</span>                         
-                    Settle into an easy rhythm.                     
-                                                                    
-             <span class="dim">Local history · 0 completed · 0 unfinished</span>             
-  <span class="dim">No per-key history yet: this session teaches Cadence your slips.</span>  
-                                                                    
-                        <span class="mint">Enter</span>  Begin session                        
-                                                                    
-<span class="bar"><span class="mintbg"> READY </span>  today / baseline<span class="dim"> │ </span>15:00 plan<span class="dim"> │ local</span>                      </span>
-<span class="dim"> Enter begin  q quit  F2 text size</span>                                  </pre></div></div>
-        <div>
-          <div class="term-wrap"><div class="term" role="img" aria-label="Mock of the Cadence session review: correct speed 21.5 WPM and first-pass accuracy 93.3 percent, a per-track table, and a line naming the most frequent slips."><pre aria-hidden="true"><span class="mintb">  cadence</span>                                                           
-<span class="faint">────────────────────────────────────────────────────────────────────</span>
-                                                                    
-                           Session review                           
-           <span class="dim">0:16 active · ended early, saved as unfinished</span>           
-                                                                    
- <span class="faint">────────</span><span class="dim"> CORRECT SPEED </span><span class="faint">────────</span>   <span class="faint">─────</span><span class="dim"> FIRST-PASS ACCURACY </span><span class="faint">─────</span>  
-  <span class="mintb">              21.5             </span>  <span class="mintb">             93.3%             </span>  
-  <span class="dim">      WPM · typing tracks      </span>  <span class="dim">     Mistakes stay counted     </span>  
-                                                                    
-<span class="dim">  Track      Acc     Pace        Fixes  vs last time  First-pass</span>    
-  warm-up    93.3%   21.5 WPM    1      <span class="dim">first time</span>    28/30         
-                                                                    
-    <span class="amber">Most slips: fu 1/1 · si 1/1 — future word drills weigh these</span>    
-       <span class="dim">30 keys recorded · 2 missed words scheduled for review</span>       
-                                                                    
-                         <span class="mint">Enter</span>  Save &amp; exit                         
-                                                                    
-<span class="bar"><span class="mintbg"> REVIEW </span>  session review<span class="dim"> │ </span>0:16 active                              </span>
-<span class="dim"> Enter save &amp; exit</span>                                                  </pre></div></div>
-        </div>
-      </div>
-      <p class="term-cap" style="max-width:48em">Start screen and review, matched to alpha.5. The review values come from one real 16-second warm-up run that was ended early; they are an example, not a benchmark.</p>
-    </div>
+  <section class="stack" aria-labelledby="what-title">
+    <h2 id="what-title">What you get</h2>
+    <ul class="points">
+      <li><b>A guided 15-minute session.</b> It remembers what you got wrong and brings it back. Your history is a SQLite file in your home directory.</li>
+      <li><b>Honest scoring.</b> A corrected mistake is still a mistake: first-attempt accuracy is what is scored. Hesitation counts as practice time; only explicit pauses and between-phase screens do not.</li>
+      <li><b>A proved scoring kernel.</b> The scoring decisions live in a small kernel with Lean proofs, for example that accuracy never exceeds 100%. The proofs cover the decisions they name, not the whole program, and they do not show that practice makes you faster.</li>
+    </ul>
   </section>
 
-  <section class="section" id="principles" aria-labelledby="principles-title">
-    <div class="wrap">
-      <div class="section__head">
-        <p class="eyebrow">Principles</p>
-        <h2 id="principles-title">Yours, local, and measured plainly.</h2>
-      </div>
-      <div class="grid3">
-        <div>
-          <h3>Offline, no account</h3>
-          <p>A statically linked executable with its practice content built in. No sign-up, no cloud sync, no telemetry, no leaderboard.</p>
-        </div>
-        <div>
-          <h3>Progress stays on your disk</h3>
-          <p>Local SQLite under <code>$XDG_DATA_HOME/cadence</code> (default <code>~/.local/share/cadence</code>). <code>cadence backup</code> and <code>cadence export</code> write a copy; neither overwrites an existing file.</p>
-        </div>
-        <div>
-          <h3>Corrections are never forgiven</h3>
-          <p>Accuracy counts first attempts. It aggregates positions rather than averaging track percentages, and an error cannot round up to 100.0%.</p>
-        </div>
-      </div>
-      <p class="small" style="margin-top:20px;max-width:46em">Cadence does not promise a speed gain. Targeted words are harder by design and are labelled as such. Whether the targeting makes people faster is an open question this preview does not answer.</p>
-    </div>
-  </section>
-
-  <section class="section" id="assurance" aria-labelledby="assurance-title">
-    <div class="wrap">
-      <div class="section__head">
-        <p class="eyebrow">Assurance</p>
-        <h2 id="assurance-title">What is checked, and what is not yet.</h2>
-        <p>Earlier commit messages overstated how complete the proof work was. The project&rsquo;s status ledger now says so, and this page follows it.</p>
-      </div>
-      <div class="ledger-wrap">
-      <table class="ledger">
-        <thead><tr><th scope="col">Claim</th><th scope="col">Status</th><th scope="col">What exists</th></tr></thead>
-        <tbody>
-          <tr><td>Behaviour tests</td><td><span class="chip chip--done">Checked</span></td><td>188 tests, strict Clippy and formatting passed offline for alpha.5, plus real terminal runs. Tests show behaviour; they are not proofs.</td></tr>
-          <tr><td>TLA+ protocol models</td><td><span class="chip chip--wip">Design probes</span></td><td>Three small models (async result admission, durable checkpoints, causal barriers), explored with TLC over bounded state spaces. Five deliberately faulty variants must fail, and do. They are abstract models, not proofs about the shipped code.</td></tr>
-          <tr><td>General safety proofs of the protocols</td><td><span class="chip chip--pending">Pending</span></td><td>Unbounded proofs of the protocols are planned. None has passed.</td></tr>
-          <tr><td>Lean proofs of the scoring kernel</td><td><span class="chip chip--done">Proved</span></td><td>19 theorems over the Charon/Aeneas translation of the <code>no_std</code> kernel that production calls. Among them: a corrected mistake stays an error, accuracy never exceeds 100%, active time plus pauses equals elapsed time, exact pace arithmetic with no overflow, and no checkpoint credited twice. Each theorem passes an axiom audit, and 34 deliberate source mutants must each break their claim. These are on <code>main</code> and not yet in a release. See the <a href="https://github.com/cadence-typing/cadence/blob/main/docs/TAUTEN.md">proof inventory</a>.</td></tr>
-          <tr><td>Rest of the program</td><td><span class="chip chip--wip">Tested</span></td><td>The planner, learner model, storage and rendering are covered by tests, not proofs. The ledger plumbing around the kernel and SQL atomicity are tested only.</td></tr>
-          <tr><td>Release qualification</td><td><span class="chip chip--pending">Blocked</span></td><td>Signing, full inventory admission and terminal qualification are not done. Proofs and tests do not show that Cadence improves anyone&rsquo;s typing.</td></tr>
-        </tbody>
-      </table>
-      </div>
-      <p class="small" style="margin-top:16px">Details and open obligations: <a href="https://github.com/cadence-typing/cadence/blob/main/STATUS.md">STATUS.md</a> and the <a href="https://github.com/cadence-typing/cadence/tree/main/formal">formal models</a>.</p>
-    </div>
-  </section>
-
-  <section class="section" id="status" aria-labelledby="status-title">
-    <div class="wrap">
-      <div class="section__head">
-        <p class="eyebrow">Status</p>
-        <h2 id="status-title">An unsigned development preview.</h2>
-        <p>Current build: <span class="mono">0.1.0-alpha.5</span>. It is for feedback, not a qualified release.</p>
-      </div>
-      <div class="two">
-        <dl class="kv">
-          <div><dt>Platform</dt><dd>Linux x86_64, including WSL2.</dd></div>
-          <div><dt>Terminal</dt><dd>At least 60×18 cells. Below that, practice pauses. No Nerd Font required.</dd></div>
-          <div><dt>Binary</dt><dd>Static musl executable, no runtime shared libraries. Checksums are provided; there is no signature.</dd></div>
-          <div><dt>Upgrading</dt><dd>Alpha.4 moved progress to schema 3. Alpha.3 and earlier cannot open it, so run <code>cadence backup</code> before going back.</dd></div>
-        </dl>
-        <div>
-          <p class="eyebrow">Known limits</p>
-          <ul class="limits">
-            <li>Practice is ASCII-first. No first-run layout setup, imports or full settings screen yet.</li>
-            <li>Only the words phase adapts. Warm-up, number row and numpad are cold-start drills.</li>
-            <li>Prepared word and number lists cycle until time runs out, and the cycling is not labelled yet. Repeated prose is.</li>
-            <li>The 25,000-token word list is frequency-filtered, not vetted. It may contain names, abbreviations, offensive words or nonwords.</li>
-            <li>Whether a key came from a physical keypad is not verified.</li>
-            <li>If killed mid-word, reopening reports partial history but does not resume that word.</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="links" aria-labelledby="links-title">
-    <div class="wrap">
-      <div class="section__head">
-        <p class="eyebrow">Project</p>
-        <h2 id="links-title">Where the work happens.</h2>
-      </div>
-      <ul class="links">
-        <li><a href="https://github.com/cadence-typing/cadence">Source repository<span>github.com/cadence-typing/cadence</span></a></li>
-        <li><a href="https://github.com/cadence-typing/cadence/issues">Issues<span>bugs and feedback</span></a></li>
-        <li><a href="https://github.com/cadence-typing/cadence/milestones">Milestones<span>what is planned</span></a></li>
-        <li><a href="https://github.com/cadence-typing/cadence/tree/main/docs/rfcs">RFCs<span>docs/rfcs/</span></a></li>
-        <li><a href="changelog.html">Changelog<span>alpha.1 to alpha.5</span></a></li>
-      </ul>
-    </div>
+  <section class="stack" aria-labelledby="links-title">
+    <h2 id="links-title">More</h2>
+    <ul class="links">
+      <li><a href="changelog.html">Changelog<span>what changed in each release</span></a></li>
+      <li><a href="https://github.com/cadence-typing/cadence">Source<span>github.com/cadence-typing/cadence</span></a></li>
+      <li><a href="https://github.com/cadence-typing/cadence#use">Usage and keys<span>README</span></a></li>
+      <li><a href="https://github.com/cadence-typing/cadence/blob/main/STATUS.md">What is finished, tested and proved<span>STATUS.md</span></a></li>
+      <li><a href="https://github.com/cadence-typing/cadence/blob/main/docs/TAUTEN.md">Proof inventory<span>docs/TAUTEN.md</span></a></li>
+      <li><a href="https://github.com/cadence-typing/cadence/issues">Bugs and feedback<span>issues</span></a></li>
+    </ul>
   </section>
 
 </main>
 
 <footer class="site-foot">
   <div class="wrap">
-    <p>Cadence is an unsigned development preview. Source and issues: <a href="https://github.com/cadence-typing/cadence">github.com/cadence-typing/cadence</a>.</p>
-    <p>This site sets no cookies, loads no third-party resources and runs no analytics. Licence: Apache-2.0 or MIT.</p>
+    <p>Apache-2.0 or MIT · <a href="https://github.com/cadence-typing/cadence">Source</a> · <a href="changelog.html">Changelog</a> · <a href="https://github.com/cadence-typing/cadence/releases">Releases</a>. This site sets no cookies and loads nothing from third parties.</p>
   </div>
 </footer>
-<script>
-/* The page is complete without this script. It adds one behaviour: a per-page colour-scheme toggle.
-   The system preference is the default; an explicit choice lasts for this page view only.
-   Nothing is stored, sent or loaded. */
-(() => {
-  'use strict';
-  const root = document.documentElement;
-  const button = document.querySelector('[data-theme-toggle]');
-  const label = button && button.querySelector('[data-theme-label]');
-  if (!button || !label || typeof window.matchMedia !== 'function') return;
-  const scheme = window.matchMedia('(prefers-color-scheme: dark)');
-  const override = () => root.getAttribute('data-theme');
-  const isDark = () => (override() ? override() === 'dark' : scheme.matches);
-  const sync = () => {
-    const next = isDark() ? 'light' : 'dark';
-    button.dataset.next = next;
-    button.setAttribute('aria-label', `Switch to ${next} theme`);
-    label.textContent = `${next[0].toUpperCase()}${next.slice(1)} theme`;
-  };
-  button.addEventListener('click', () => { root.setAttribute('data-theme', isDark() ? 'light' : 'dark'); sync(); });
-  if (typeof scheme.addEventListener === 'function') scheme.addEventListener('change', () => { if (!override()) sync(); });
-  button.hidden = false;
-  sync();
-})();
-</script>
 </body>
 </html>
