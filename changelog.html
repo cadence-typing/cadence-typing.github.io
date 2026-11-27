@@ -37,6 +37,18 @@
     <p class="lede">The main changes in each release, newest first. Every release so far is an unsigned development preview for Linux x86_64, including WSL2. Complete notes are in <a href="https://github.com/cadence-typing/cadence/blob/main/CHANGELOG.md">CHANGELOG.md</a>; downloads and checksums are on the <a href="https://github.com/cadence-typing/cadence/releases">releases page</a>.</p>
   </section>
 
+  <section class="entry" id="rc.2">
+    <p class="eyebrow"><time datetime="2026-11-27">27 November 2026</time> · <a href="https://github.com/cadence-typing/cadence/releases/tag/v0.1.0-rc.2">0.1.0-rc.2</a></p>
+    <h2>The whole numeric keypad</h2>
+    <ul>
+      <li>Numpad practice now uses the whole keypad by default: digits, decimals, <code>+ - * /</code> and Enter. Each set of ten entries mixes digit groups, decimals, a signed entry, operations like <code>12+7</code> and a chain like <code>6*3/2</code>. You type them exactly; nothing is evaluated.</li>
+      <li>Weak operator keys such as <code>*</code> or <code>7+</code> can become focus skills and get targeted practice.</li>
+      <li><code>content.numpad_operators = false</code> keeps digits and decimals only.</li>
+      <li>Scoring is unchanged. Your numpad trend starts again at your first full-keypad session; words, number-row and prose trends carry on.</li>
+      <li>No store schema change: rc.1 profiles open unchanged.</li>
+    </ul>
+  </section>
+
   <section class="entry" id="rc.1">
     <p class="eyebrow"><time datetime="2026-11-27">27 November 2026</time> · <a href="https://github.com/cadence-typing/cadence/releases/tag/v0.1.0-rc.1">0.1.0-rc.1</a></p>
     <h2>Evidence you can count once, gates you can rerun</h2>
