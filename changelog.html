@@ -37,6 +37,18 @@
     <p class="lede">The main changes in each release, newest first. Every release so far is an unsigned development preview for Linux x86_64, including WSL2. Complete notes are in <a href="https://github.com/cadence-typing/cadence/blob/main/CHANGELOG.md">CHANGELOG.md</a>; downloads and checksums are on the <a href="https://github.com/cadence-typing/cadence/releases">releases page</a>.</p>
   </section>
 
+  <section class="entry" id="rc.1">
+    <p class="eyebrow"><time datetime="2026-11-27">27 November 2026</time> · <a href="https://github.com/cadence-typing/cadence/releases/tag/v0.1.0-rc.1">0.1.0-rc.1</a></p>
+    <h2>Evidence you can count once, gates you can rerun</h2>
+    <ul>
+      <li>Your practice evidence is now append-only: saving no longer slows down as a session grows, and a retried save can never count anything twice. Earlier sessions are kept exactly as they were.</li>
+      <li><code>cadence restore --from FILE</code> checks a backup before replacing anything and keeps the database it replaces.</li>
+      <li>The save protocol and the review queue are proved for every state they can reach, not just checked to a bound.</li>
+      <li><code>install.sh --from DIR</code> installs offline, refuses tampered or wrong-architecture bundles, and never leaves you without a working <code>cadence</code>.</li>
+      <li>A release candidate: still unsigned and unpromoted; <code>0.1.0</code> needs signing and the owner's real-terminal check.</li>
+    </ul>
+  </section>
+
   <section class="entry" id="beta.3">
     <p class="eyebrow"><time datetime="2026-11-27">27 November 2026</time> · <a href="https://github.com/cadence-typing/cadence/releases/tag/v0.1.0-beta.3">0.1.0-beta.3</a></p>
     <h2>Your settings, your layout, your text</h2>
