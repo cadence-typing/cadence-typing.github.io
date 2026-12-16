@@ -4,92 +4,111 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#F6F7F4" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0B111B" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#F7F4ED" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#201E1C" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="brand/favicon.svg" type="image/svg+xml">
-  <link rel="alternate icon" href="brand/favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
   <link rel="stylesheet" href="styles.css">
-  <title>Cadence: a typing trainer for your terminal</title>
-  <meta name="description" content="Cadence is an offline typing trainer for the Linux terminal: a guided 15-minute session, honest scoring and a proved scoring kernel. Unsigned development preview for Linux x86_64 and WSL2.">
+  <title>Cadence · Typing practice in your terminal</title>
+  <meta name="description" content="An offline typing trainer for Linux and WSL2. Practise words, numbers and prose in 15 minutes. Your history stays on your machine.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Cadence">
-  <meta property="og:title" content="Cadence: a typing trainer for your terminal">
-  <meta property="og:description" content="Cadence is an offline typing trainer for the Linux terminal: a guided 15-minute session, honest scoring and a proved scoring kernel. Unsigned development preview for Linux x86_64 and WSL2.">
+  <meta property="og:title" content="Cadence · Typing practice in your terminal">
+  <meta property="og:description" content="A guided typing session for Linux and WSL2. Offline, with first-pass scoring and local history.">
   <meta name="twitter:card" content="summary">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-
 <header class="site-head">
   <div class="wrap">
     <a class="brand" href="index.html" aria-label="Cadence home">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 409 100" role="img" aria-labelledby="brand-title" focusable="false"><title id="brand-title">Cadence</title><path d="M86 20H36L20 36V64L36 80H70" fill="none" stroke="currentColor" stroke-width="16" stroke-linejoin="miter" stroke-miterlimit="10"/><rect x="52" y="36" width="24" height="28" class="accent"/><g transform="translate(124 33) scale(0.34)" fill="none" stroke="currentColor" stroke-width="22"><path transform="translate(0 0)" d="M78.3 21.7A40 40 0 1 0 78.3 78.3"/><path transform="translate(122 0)" d="M50 10A40 40 0 1 0 50 90A40 40 0 1 0 50 10M90 0V100"/><path transform="translate(244 0)" d="M50 10A40 40 0 1 0 50 90A40 40 0 1 0 50 10M90 -45V100"/><path transform="translate(366 0)" d="M10 50H90A40 40 0 1 0 78.3 78.3"/><path transform="translate(488 0)" d="M10 0V100M10 50A40 40 0 0 1 90 50V100"/><path transform="translate(610 0)" d="M78.3 21.7A40 40 0 1 0 78.3 78.3"/><path transform="translate(732 0)" d="M10 50H90A40 40 0 1 0 78.3 78.3"/></g></svg>
+      <picture><source media="(prefers-color-scheme: dark)" srcset="brand/logo-wordmark-dark.svg"><img src="brand/logo-wordmark.svg" alt="Cadence" width="147" height="36"></picture>
     </a>
     <nav class="site-nav" aria-label="Site">
-      <a href="index.html#install">Install</a>
+      <a href="#session">Practice</a>
+      <a href="#install">Install</a>
       <a href="changelog.html">Changelog</a>
-      <a href="https://github.com/cadence-typing/cadence#readme">Docs</a>
-      <a href="https://github.com/cadence-typing/cadence">GitHub</a>
+      <a href="https://github.com/cadence-typing/cadence">GitHub <span aria-hidden="true">↗</span></a>
     </nav>
   </div>
 </header>
-
 <main id="main" class="wrap" tabindex="-1">
-
-  <section class="stack" aria-labelledby="pitch">
-    <p class="eyebrow eyebrow--status">Unsigned development preview</p>
-    <h1 id="pitch">Fifteen honest minutes of typing practice a day, in your Linux terminal.</h1>
-    <p class="lede">Cadence is an offline typing trainer. Run <code>cadence</code>, press Enter, and it walks you through a guided session: a warm-up, adaptive words, the number row, the numpad and real prose. It works without an account, a network connection or telemetry.</p>
-  </section>
-
-  <section class="stack" id="install" aria-labelledby="install-title">
-    <p class="eyebrow">Linux x86_64 / WSL2</p>
-    <h2 id="install-title">Install</h2>
-<pre class="cmd"><code><span class="p">$ </span>curl -fsSL https://cadence-typing.github.io/install.sh | sh</code></pre>
-    <p>The script downloads the newest release from GitHub and checks it against the release&rsquo;s <code>SHA256SUMS</code>. It installs to <code>~/.local/lib/cadence/</code> and links <code>~/.local/bin/cadence</code>. It never uses <code>sudo</code> and never touches your practice history. Then run <code>cadence</code> in a terminal of at least 60×18.</p>
-    <p class="actions"><a href="https://github.com/cadence-typing/cadence/releases">Release notes and checksums ↗</a><a href="install.sh">Read the script</a></p>
-    <details>
-      <summary>Download and verify it yourself</summary>
-      <div>
-<pre class="cmd"><code><span class="p">$ </span>tag=$(curl -fsSL 'https://api.github.com/repos/cadence-typing/cadence/releases?per_page=1' | sed -n 's/^ *"tag_name": *"\([^"]*\)".*/\1/p')
-<span class="p">$ </span>base=https://github.com/cadence-typing/cadence/releases/download/$tag
-<span class="p">$ </span>curl -fsSL -O "$base/cadence-${tag#v}-x86_64-unknown-linux-musl.tar.gz" -O "$base/SHA256SUMS"
-<span class="p">$ </span>sha256sum --check --ignore-missing SHA256SUMS
-<span class="p">$ </span>tar -xzf "cadence-${tag#v}-x86_64-unknown-linux-musl.tar.gz"
-<span class="p">$ </span>"./cadence-${tag#v}-x86_64-unknown-linux-musl/cadence"</code></pre>
-        <p class="small">The first line asks GitHub for the newest release tag; you can set <code>tag</code> by hand from the <a href="https://github.com/cadence-typing/cadence/releases">releases page</a> instead. Checksums detect corrupted or altered downloads; they are not signatures. To remove an install made by the script: <code>sh install.sh --uninstall</code> (it keeps your history).</p>
+  <section class="hero" aria-labelledby="pitch">
+    <div class="intro">
+      <p class="eyebrow"><span class="signal" aria-hidden="true"></span>Linux x86_64 &amp; WSL2</p>
+      <h1 id="pitch">Typing practice<br><em>in your terminal.</em></h1>
+      <p class="lede">Cadence guides you through fifteen minutes of words, numbers and prose. It remembers where you slipped and brings those words back.</p>
+      <div class="actions"><a class="button" href="#install">Install Cadence <span aria-hidden="true">↓</span></a><a href="https://github.com/cadence-typing/cadence#use">Usage &amp; keys <span aria-hidden="true">↗</span></a></div>
+    </div>
+    <figure class="specimen">
+      <div class="terminal" role="img" aria-label="Illustration of word practice. River and stone are complete. The copper cursor is on the first letter of leaf. Escape pauses the session.">
+        <div class="route"><span class="done">✓ warm-up</span><b>● words</b><span>○ row</span><span>○ numpad</span><span>○ prose</span></div>
+        <div class="prompt"><span><span class="done">river stone </span><mark>l</mark>eaf<br>field glass silver<br>quiet rain shore</span></div>
+        <div class="status"><b>TYPE</b><span>words</span><span>04:32 left</span><span>saved</span></div>
+        <div class="keys">Esc pause &nbsp; Ctrl-C end &amp; review &nbsp; F2 text size</div>
       </div>
-    </details>
+      <figcaption>Practice view · illustration</figcaption>
+    </figure>
   </section>
 
-  <section class="stack" aria-labelledby="what-title">
-    <h2 id="what-title">What you get</h2>
-    <ul class="points">
-      <li><b>A guided 15-minute session.</b> It remembers what you got wrong and brings it back. Your history is a SQLite file in your home directory.</li>
-      <li><b>Honest scoring.</b> A corrected mistake is still a mistake: first-attempt accuracy is what is scored. Hesitation counts as practice time; only explicit pauses and between-phase screens do not.</li>
-      <li><b>A proved scoring kernel.</b> The scoring decisions live in a small kernel with Lean proofs, for example that accuracy never exceeds 100%. The proofs cover the decisions they name, not the whole program, and they do not show that practice makes you faster.</li>
-    </ul>
+  <section id="session" class="section" aria-labelledby="session-title">
+    <div class="split">
+      <div><p class="eyebrow">The daily session</p><h2 id="session-title">Fifteen minutes, <br>at your pace.</h2></div>
+      <p>Run <code>cadence</code> and press <kbd>Enter</kbd>. Start with familiar words, spend more time on difficult keys, then try them in sentences. Just have five minutes? Run <code>cadence --minutes 5</code>.</p>
+    </div>
+    <ol class="score" aria-label="Default 15-minute plan">
+      <li>Warm-up <time datetime="PT1M">1 min</time></li>
+      <li>Words <time datetime="PT5M">5 min</time></li>
+      <li>Number row <time datetime="PT2M">2 min</time></li>
+      <li>Numpad <time datetime="PT3M">3 min</time></li>
+      <li>Prose <time datetime="PT3M">3 min</time></li>
+      <li>Review <time datetime="PT1M">1 min</time></li>
+    </ol>
   </section>
 
-  <section class="stack" aria-labelledby="links-title">
-    <h2 id="links-title">More</h2>
-    <ul class="links">
-      <li><a href="changelog.html">Changelog<span>what changed in each release</span></a></li>
-      <li><a href="https://github.com/cadence-typing/cadence">Source<span>github.com/cadence-typing/cadence</span></a></li>
-      <li><a href="https://github.com/cadence-typing/cadence#use">Usage and keys<span>README</span></a></li>
-      <li><a href="https://github.com/cadence-typing/cadence/blob/main/STATUS.md">What is finished, tested and proved<span>STATUS.md</span></a></li>
-      <li><a href="https://github.com/cadence-typing/cadence/blob/main/docs/TAUTEN.md">Proof inventory<span>docs/TAUTEN.md</span></a></li>
-      <li><a href="https://github.com/cadence-typing/cadence/issues">Bugs and feedback<span>issues</span></a></li>
-    </ul>
+  <section class="section split" aria-labelledby="score-title">
+    <div><p class="eyebrow">First-pass accuracy</p><h2 id="score-title">What counts as <br>a mistake?</h2></div>
+    <div class="stack">
+      <p>Say the word is <strong>cat</strong>. You hit <strong>x</strong> instead of <strong>a</strong>, backspace and finish the word correctly.</p>
+      <div class="example" aria-label="Keys pressed: c, x, Backspace, a, t. Two of three positions correct on the first try.">
+        <span><kbd>c</kbd> <kbd class="miss">x</kbd> <kbd>Backspace</kbd> <kbd>a</kbd> <kbd>t</kbd></span>
+        <strong>2/3 first pass</strong>
+      </div>
+      <p>The correction fixes the word. Your first try still counts. Time spent thinking counts too. Press <kbd>Esc</kbd> when you need a break.</p>
+      <p class="small">Cadence runs offline after installation. Your history lives in a local SQLite file. No account, telemetry or background typing monitor.</p>
+    </div>
   </section>
 
+  <section id="install" class="section split" aria-labelledby="install-title">
+    <div><p class="eyebrow">Linux x86_64 &amp; WSL2</p><h2 id="install-title">Install Cadence.</h2><p class="preview">Unsigned development preview</p></div>
+    <div class="stack">
+      <pre class="cmd"><code>curl -fsSL https://cadence-typing.github.io/install.sh | sh</code></pre>
+      <p>The installer checks the latest GitHub release against <code>SHA256SUMS</code>, installs to <code>~/.local/lib/cadence/</code> and links <code>~/.local/bin/cadence</code>. No <code>sudo</code> required. Checksums detect corruption; they are not signatures.</p>
+      <p>Run <code>cadence</code> in a terminal at least 60 columns wide and 18 rows high. Use <code>cadence --theme light</code> for a light background.</p>
+      <div class="actions"><a href="install.sh">Read the script</a><a href="https://github.com/cadence-typing/cadence/releases">Releases &amp; checksums ↗</a></div>
+      <details>
+        <summary>Download and verify manually</summary>
+        <div class="stack">
+          <p>Check the tag against the release you want, then run these commands in an empty directory.</p>
+<pre class="cmd"><code>tag=$(curl -fsSL 'https://api.github.com/repos/cadence-typing/cadence/releases?per_page=1' | sed -n 's/^ *"tag_name": *"\([^"]*\)".*/\1/p')
+base=https://github.com/cadence-typing/cadence/releases/download/$tag
+bundle=cadence-${tag#v}-x86_64-unknown-linux-musl
+curl -fsSL -O "$base/$bundle.tar.gz" -O "$base/SHA256SUMS" &amp;&amp;
+sha256sum --check --ignore-missing SHA256SUMS &amp;&amp;
+tar -xzf "$bundle.tar.gz" &amp;&amp;
+"./$bundle/cadence"</code></pre>
+          <p class="small">To remove a scripted installation, run <code>sh install.sh --uninstall</code> with a downloaded copy of the installer. Your history stays in place.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="section split" aria-labelledby="proof-title">
+    <div><p class="eyebrow">Under the hood</p><h2 id="proof-title">Check the scoring.</h2></div>
+    <div class="stack"><p>Cadence separates scoring rules from the terminal and storage code. Lean proofs cover specific decisions in the Rust kernel, including why a correction cannot erase a first mistake. They don’t cover the whole app or predict how fast you’ll learn.</p>
+    <div class="actions"><a href="https://github.com/cadence-typing/cadence/blob/main/docs/TAUTEN.md">Proof inventory ↗</a><a href="https://github.com/cadence-typing/cadence/blob/main/STATUS.md">Build status ↗</a></div></div>
+  </section>
 </main>
-
-<footer class="site-foot">
-  <div class="wrap">
-    <p>Apache-2.0 or MIT · <a href="https://github.com/cadence-typing/cadence">Source</a> · <a href="changelog.html">Changelog</a> · <a href="https://github.com/cadence-typing/cadence/releases">Releases</a>. This site sets no cookies and loads nothing from third parties.</p>
-  </div>
-</footer>
+<footer class="site-foot"><div class="wrap"><p>Cadence · Apache-2.0 or MIT</p><p><a href="https://github.com/cadence-typing/cadence#readme">Docs</a> · <a href="changelog.html">Changelog</a> · <a href="https://github.com/cadence-typing/cadence/issues">Feedback ↗</a></p></div></footer>
 </body>
 </html>
