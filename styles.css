@@ -24,7 +24,7 @@
 :root:has(.scheme input:checked) { color-scheme: dark; }
 @media (prefers-color-scheme: dark) { :root:has(.scheme input:checked) { color-scheme: light; } }
 * { box-sizing: border-box; }
-body, h1, h2, p, pre, fieldset, ol, ul { margin: 0; }
+body, h1, h2, p, pre, ol, ul { margin: 0; }
 body { font-size: 1.05rem; overflow-wrap: anywhere; }
 h1, h2 { color: var(--heading); font-weight: 700; line-height: 1.035; letter-spacing: -.052em; }
 h1 { font-size: clamp(2.5rem, 5.3vw, 4.3rem); }
@@ -37,7 +37,7 @@ a:hover, summary:hover { color: var(--accent); text-decoration-thickness: 2px; }
 code, kbd, pre { font: .9em/1.6 var(--mono); letter-spacing: normal; font-variant-ligatures: none; overflow-wrap: anywhere; }
 kbd { display: inline-block; padding: .06em .42em; font-size: .84em; background: var(--panel); border: solid var(--rule); border-width: 1px 1px 2px; border-radius: .3em; }
 .wrap { width: min(70rem, 100% - 2 * var(--gutter)); margin-inline: auto; }
-.visually-hidden, label input { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap; }
+label input { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap; }
 .skip { position: absolute; top: -20rem; left: var(--gutter); padding: .8em; background: var(--panel); z-index: 2; }
 .skip:focus { top: 1rem; }
 .site-head .wrap, .site-foot .wrap, .site-nav, .brand, .actions, .actions a, label, .choices { display: flex; align-items: center; }
@@ -72,7 +72,6 @@ label svg, .button svg { width: 1.25rem; height: 1.25rem; fill: none; stroke: cu
 .secondary:hover { border-color: var(--accent); }
 /* Native radios keep the tour operable with arrow keys, even without scripts. */
 #tour { scroll-margin-top: 1rem; padding-bottom: 3rem; }
-.tour { display: grid; grid-template-columns: minmax(0, 1fr); padding: 0; border: none; min-inline-size: 0; }
 .choices { gap: clamp(1rem, 2.5vw, 2.3rem); margin-bottom: 1.1rem; color: var(--muted); }
 .choices label { gap: .5rem; padding-block: .6rem; font-size: .95rem; font-weight: 550; border-bottom: 2px solid transparent; }
 .choices label:hover, .choices label:has(:checked) { color: var(--accent); }
@@ -83,16 +82,16 @@ label svg, .button svg { width: 1.25rem; height: 1.25rem; fill: none; stroke: cu
 .tour:has([value=words]:checked) .demo.words, .tour:has([value=numbers]:checked) .demo.numbers,
 .tour:has([value=prose]:checked) .demo.prose, .tour:has([value=code]:checked) .demo.code,
 .tour:has([value=text]:checked) .demo.text, .tour:has([value=review]:checked) .demo.review { display: block; }
-.terminal { --term: light-dark(#fdfbf6, #1a1917); --bar: light-dark(#ebece4, #262b28); --soft: light-dark(#565e57, #c1cfc5); --good: light-dark(#2f6548, #8fcba6); color: var(--soft); background: var(--term); border-radius: .86rem; box-shadow: 0 18px 40px -16px #0b19163d, 0 0 0 1px var(--rule); font: clamp(.79rem, 1.2vw, .91rem)/1.55 var(--mono); letter-spacing: normal; overflow: hidden; container-type: inline-size; }
+.terminal { --term: light-dark(#fdfbf6, #1a1917); --bar: light-dark(#ebece4, #262b28); --soft: light-dark(#565e57, #c1cfc5); --good: light-dark(#2f6548, #8fcba6); color: var(--soft); background: var(--term); border-radius: .86rem; box-shadow: 0 18px 40px -16px #0b19163d, 0 0 0 1px var(--rule); font: clamp(.79rem, 1.2vw, .91rem)/1.55 var(--mono); letter-spacing: normal; overflow: hidden; }
 .titlebar, .status { display: flex; align-items: center; background: var(--bar); }
 .titlebar { padding: .85rem 1.25rem; justify-content: space-between; font-size: .88em; }
 .titlebar span { flex: 1; text-align: right; }
 .titlebar span:first-child::before { content: ''; display: block; width: .7rem; height: .7rem; border-radius: 50%; background: #dc805f; box-shadow: 1.15rem 0 #e6b45c, 2.3rem 0 #78ae8b; }
 .route, .keys { text-align: center; padding: 1em; }
 .route b { color: var(--accent); }
-.prompt { display: grid; place-items: center; min-height: clamp(12rem, 22cqw, 15rem); padding: 1.3rem; font-size: clamp(1.08rem, 3.2cqw, 2.15rem); line-height: 1.55; }
+.prompt { display: grid; place-items: center; min-height: clamp(12rem, 20vw, 15rem); padding: 1.3rem; font-size: clamp(1.08rem, 2.9vw, 2.15rem); line-height: 1.55; }
 .prompt pre { white-space: pre-wrap; font-size: 1em; }
-.demo.prose .prompt, .demo.text .prompt { font-size: clamp(1rem, 2.5cqw, 1.68rem); }
+.demo.prose .prompt, .demo.text .prompt { font-size: clamp(1rem, 2.25vw, 1.68rem); }
 .done { color: var(--good); }
 mark, .status b { background: var(--accent); color: var(--term); }
 .status { gap: 1em; padding-right: 1.35em; }
@@ -155,7 +154,7 @@ details .stack { padding-bottom: 1.5rem; }
   .choices svg { width: 1rem; }
   .route { font-size: .84em; }
   .titlebar span:last-child { font-size: .84em; }
-  .prompt { padding: .85rem; font-size: 5cqw; min-height: 10.5rem; }
+  .prompt { padding: .85rem; font-size: 4.35vw; min-height: 10.5rem; }
   .cmd { padding: .9rem; }
   body { font-size: 1rem; }
 }
