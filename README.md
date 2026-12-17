@@ -8,7 +8,7 @@ Static HTML and CSS. No build step, no framework, no script, no analytics, no th
 
 | Path | Purpose |
 |---|---|
-| `index.html` | One-line pitch, install block (with manual checksum verification), three short points, links |
+| `index.html` | Illustrated practice screen, session timings, first-pass example, installation and verification, proof limits |
 | `changelog.html` | Main changes per release; links to the full `CHANGELOG.md` and the releases page |
 | `404.html` | Self-contained not-found page |
 | `styles.css` | Shared stylesheet (system fonts, light and dark) |
@@ -16,6 +16,8 @@ Static HTML and CSS. No build step, no framework, no script, no analytics, no th
 | `robots.txt`, `.nojekyll` | Crawl policy; disables Jekyll processing |
 
 `install.sh` is **not** in this repo. It is authored in `cadence-typing/cadence` and copied in at deploy time.
+
+The [session and site RFC](https://github.com/cadence-typing/cadence/blob/docs/transition-coaching/docs/rfcs/2026-12-16-session-and-site.md) tracks [site #1](https://github.com/cadence-typing/cadence-typing.github.io/issues/1). Paper, charcoal, moss and copper follow [Alder's website palette](https://github.com/alderlinux/alderlinux.github.io/blob/41a15bb/site/assets/tokens.css). The HTML terminal is a labelled illustration, not a working trainer or a release screenshot. Check desktop and mobile in both schemes, including the expanded manual commands and the not-found page.
 
 ## How it deploys
 
