@@ -7,7 +7,7 @@
   <link rel="preload" href="brand/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="brand/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
-  <link rel="stylesheet" href="styles.css?tour=1">
+  <link rel="stylesheet" href="styles.css?tour=2">
   <title>Cadence · Typing practice in your terminal</title>
   <meta name="description" content="An offline typing trainer for Linux and WSL2. Practise words, numbers and prose in 15 minutes. Your history stays on your machine.">
   <meta property="og:type" content="website">
@@ -47,9 +47,8 @@
   </section>
 
   <section id="tour" aria-label="Practice tour">
-    <fieldset class="tour">
-      <legend class="visually-hidden">Choose a practice example</legend>
-      <div class="choices">
+    <div class="tour">
+      <div class="choices" role="radiogroup" aria-label="Choose a practice example">
         <label><input type="radio" name="demo" value="words" checked><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 9h1m2 0h1m2 0h1m2 0h1m2 0h.1M6 12h1m2 0h1m2 0h1m2 0h1m2 0h.1M9 15h6"/></svg>Words</label>
         <label><input type="radio" name="demo" value="numbers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3 6 21M18 3l-4 18M4 9h17M3 15h17"/></svg>Numbers</label>
         <label><input type="radio" name="demo" value="prose"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Prose</label>
@@ -102,7 +101,7 @@
         <p class="demo text">Import a local file, then practise it separately from your daily results.<code>cadence import notes.txt --name notes<br>cadence --pack notes --minutes 5</code></p>
         <p class="demo review">Your first attempt at each position counts, even after a correction. <a href="#score-title">See a worked example ↓</a></p>
       </div>
-    </fieldset>
+    </div>
   </section>
 
   <section id="session" class="section" aria-labelledby="session-title">
