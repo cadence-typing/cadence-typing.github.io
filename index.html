@@ -4,11 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#F7F4ED" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#201E1C" media="(prefers-color-scheme: dark)">
+  <link rel="preload" href="brand/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="brand/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?tour=1">
   <title>Cadence · Typing practice in your terminal</title>
   <meta name="description" content="An offline typing trainer for Linux and WSL2. Practise words, numbers and prose in 15 minutes. Your history stays on your machine.">
   <meta property="og:type" content="website">
@@ -22,33 +21,88 @@
 <header class="site-head">
   <div class="wrap">
     <a class="brand" href="index.html" aria-label="Cadence home">
-      <picture><source media="(prefers-color-scheme: dark)" srcset="brand/logo-wordmark-dark.svg"><img src="brand/logo-wordmark.svg" alt="Cadence" width="147" height="36"></picture>
+      <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M86 20H36L20 36V64L36 80H70" fill="none" stroke="currentColor" stroke-width="16"/><rect x="52" y="36" width="24" height="28" class="accent"/></svg>Cadence
     </a>
     <nav class="site-nav" aria-label="Site">
-      <a href="#session">Practice</a>
+      <a href="#tour">Practice tour</a>
+      <a href="#tools">Tools</a>
       <a href="#install">Install</a>
       <a href="changelog.html">Changelog</a>
       <a href="https://github.com/cadence-typing/cadence">GitHub <span aria-hidden="true">↗</span></a>
     </nav>
+    <label class="scheme" title="Switch between paper and pine">
+      <input type="checkbox" aria-label="Reverse system light and dark colours">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/></svg>
+    </label>
   </div>
 </header>
 <main id="main" class="wrap" tabindex="-1">
   <section class="hero" aria-labelledby="pitch">
     <div class="intro">
-      <p class="eyebrow"><span class="signal" aria-hidden="true"></span>Linux x86_64 &amp; WSL2</p>
       <h1 id="pitch">Typing practice<br><em>in your terminal.</em></h1>
-      <p class="lede">Cadence guides you through fifteen minutes of words, numbers and prose. It remembers where you slipped and brings those words back.</p>
-      <div class="actions"><a class="button" href="#install">Install Cadence <span aria-hidden="true">↓</span></a><a href="https://github.com/cadence-typing/cadence#use">Usage &amp; keys <span aria-hidden="true">↗</span></a></div>
+      <p class="lede">Practise words, numbers and prose in fifteen minutes a day. Cadence brings back the words you missed and keeps your history on your machine.</p>
+      <div class="actions"><a class="button" href="#install"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 5 7 7-7 7m9 0h7"/></svg>Install Cadence</a><a class="secondary" href="#tour">Take the tour <span aria-hidden="true">↓</span></a></div>
     </div>
-    <figure class="specimen">
-      <div class="terminal" role="img" aria-label="Illustration of word practice. River and stone are complete. The copper cursor is on the first letter of leaf. Escape pauses the session.">
-        <div class="route"><span class="done">✓ warm-up</span><b>● words</b><span>○ row</span><span>○ numpad</span><span>○ prose</span></div>
-        <div class="prompt"><span><span class="done">river stone </span><mark>l</mark>eaf<br>field glass silver<br>quiet rain shore</span></div>
-        <div class="status"><b>TYPE</b><span>words</span><span>04:32 left</span><span>saved</span></div>
-        <div class="keys">Esc pause &nbsp; Ctrl-C end &amp; review &nbsp; F2 text size</div>
+    <img class="morning" src="brand/morning.webp" width="1360" height="782" fetchpriority="high" alt="A green Cadence typewriter and a cup of coffee beside a mountain lake at sunrise.">
+  </section>
+
+  <section id="tour" aria-label="Practice tour">
+    <fieldset class="tour">
+      <legend class="visually-hidden">Choose a practice example</legend>
+      <div class="choices">
+        <label><input type="radio" name="demo" value="words" checked><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 9h1m2 0h1m2 0h1m2 0h1m2 0h.1M6 12h1m2 0h1m2 0h1m2 0h1m2 0h.1M9 15h6"/></svg>Words</label>
+        <label><input type="radio" name="demo" value="numbers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3 6 21M18 3l-4 18M4 9h17M3 15h17"/></svg>Numbers</label>
+        <label><input type="radio" name="demo" value="prose"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Prose</label>
+        <label><input type="radio" name="demo" value="code"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-14-4 18"/></svg>Code</label>
+        <label><input type="radio" name="demo" value="text"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H5v20h14V7l-5-5v6h5M9 12h6m-6 4h6"/></svg>Your text</label>
+        <label><input type="radio" name="demo" value="review"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M8 16v-4m5 4V6m5 10V9"/></svg>Review</label>
+        <span class="sample">Illustrated tour</span>
       </div>
-      <figcaption>Practice view · illustration</figcaption>
-    </figure>
+      <div class="terminal">
+        <div class="titlebar"><span aria-hidden="true"></span>cadence<span>F2 · text size</span></div>
+        <div class="demo words">
+          <div class="route">✓ warm-up　 <b>● words</b>　 ○ row　 ○ numpad　 ○ prose</div>
+          <div class="prompt"><div><span class="done">river stone </span><mark>l</mark>eaf field glass<br>silver quiet rain shore</div></div>
+          <div class="status"><b>TYPE</b> words <span>04:32 left</span></div>
+        </div>
+        <div class="demo numbers">
+          <div class="route"><b>● numpad</b>　 decimals and operators</div>
+          <div class="prompt"><div><span class="done">12+7　 -4.</span><mark>5</mark>0　 6*3/2</div></div>
+          <div class="status"><b>TYPE</b> numpad <span>03:16 left</span></div>
+        </div>
+        <div class="demo prose">
+          <div class="route"><b>● prose</b>　 punctuation and capitals</div>
+          <div class="prompt"><div><span class="done">At sunrise, </span><mark>t</mark>he first ferry crossed the lake.<br>The shore was still in shadow.</div></div>
+          <div class="status"><b>TYPE</b> prose <span>02:47 left</span></div>
+        </div>
+        <div class="demo code">
+          <div class="route"><b>● code-rust</b>　 standalone practice</div>
+          <div class="prompt"><pre><span class="done">fn square(x: </span><mark>f</mark>64) -&gt; f64 {
+    x * x
+}</pre></div>
+          <div class="status"><b>TYPE</b> code-rust <span>04:50 left</span></div>
+        </div>
+        <div class="demo text">
+          <div class="route"><b>● notes</b>　 your own text</div>
+          <div class="prompt"><div><span class="done">Remember to </span><mark>p</mark>ack the notebook,<br>a pencil and a spare ribbon.</div></div>
+          <div class="status"><b>TYPE</b> notes <span>02:15 left</span></div>
+        </div>
+        <div class="demo review">
+          <div class="route"><b>✓ review</b>　 first-pass accuracy</div>
+          <div class="prompt"><div>Words　　 <span class="done">98%</span>　 196 / 200<br>Prose　　 <span class="done">96%</span>　 144 / 150</div></div>
+          <div class="status"><b>REVIEW</b> session complete <span>saved</span></div>
+        </div>
+        <div class="keys">Esc pause　 Ctrl-C end &amp; review　 ? help</div>
+      </div>
+      <div class="notes" aria-live="polite">
+        <p class="demo words">The cursor marks the next letter. Words you miss come back for another try.<code>cadence --track words --minutes 5</code></p>
+        <p class="demo numbers">Type each entry as written, then press Enter. Use <code>--track number-row</code> for the digits above the letters.<code>cadence --track numpad --minutes 5</code></p>
+        <p class="demo prose">Practise capital letters, spaces and punctuation in a continuous passage.<code>cadence --track prose --minutes 5</code></p>
+        <p class="demo code">Type the indentation and press Enter for each newline. Switch to <code>code-shell</code> for shell snippets.<code>cadence --pack code-rust --minutes 5</code></p>
+        <p class="demo text">Import a local file, then practise it separately from your daily results.<code>cadence import notes.txt --name notes<br>cadence --pack notes --minutes 5</code></p>
+        <p class="demo review">Your first attempt at each position counts, even after a correction. <a href="#score-title">See a worked example ↓</a></p>
+      </div>
+    </fieldset>
   </section>
 
   <section id="session" class="section" aria-labelledby="session-title">
@@ -101,6 +155,16 @@ tar -xzf "$bundle.tar.gz" &amp;&amp;
         </div>
       </details>
     </div>
+  </section>
+
+  <section id="tools" class="section split" aria-labelledby="tools-title">
+    <div><p class="eyebrow">Local tools</p><h2 id="tools-title">Your practice,<br>your files.</h2></div>
+    <div class="stack"><p>List imported packs, check your settings or take a copy of your progress. Choose a new file for each backup or export.</p>
+<pre class="cmd"><code>cadence packs
+cadence config check
+cadence backup --output ~/cadence-backup.sqlite3
+cadence export --output ~/cadence-progress.json</code></pre>
+    <a href="https://github.com/cadence-typing/cadence#use">All commands and shortcuts ↗</a></div>
   </section>
 
   <section class="section split" aria-labelledby="proof-title">

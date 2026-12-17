@@ -17,7 +17,7 @@ Static HTML and CSS. No build step, no framework, no script, no analytics, no th
 
 `install.sh` is **not** in this repo. It is authored in `cadence-typing/cadence` and copied in at deploy time.
 
-The [session and site RFC](https://github.com/cadence-typing/cadence/blob/docs/transition-coaching/docs/rfcs/2026-12-16-session-and-site.md) tracks [site #1](https://github.com/cadence-typing/cadence-typing.github.io/issues/1). Paper, charcoal, moss and copper follow [Alder's website palette](https://github.com/alderlinux/alderlinux.github.io/blob/41a15bb/site/assets/tokens.css). The HTML terminal is a labelled illustration, not a working trainer or a release screenshot. Check desktop and mobile in both schemes, including the expanded manual commands and the not-found page.
+The [session and site RFC](https://github.com/cadence-typing/cadence/blob/main/docs/rfcs/2026-12-16-session-and-site.md) tracks [site #1](https://github.com/cadence-typing/cadence-typing.github.io/issues/1). Paper, charcoal, moss and copper follow [Alder's website palette](https://github.com/alderlinux/alderlinux.github.io/blob/41a15bb/site/assets/tokens.css). [Site #3](docs/rfcs/2026-12-17-practice-tour.md) separates the illustrated terminal from the paper and pine page surfaces. The tour uses native radio controls, not a working trainer or release screenshots. `brand/morning.webp` is original Cadence artwork. Inter and JetBrains Mono are the local Writfold web subsets; both SIL Open Font Licenses ship with them in `brand/`. Check desktop and mobile in both schemes, including the expanded manual commands and the not-found page.
 
 ## How it deploys
 
