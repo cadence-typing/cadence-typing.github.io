@@ -7,7 +7,7 @@
   <link rel="preload" href="brand/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="brand/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
-  <link rel="stylesheet" href="styles.css?tour=2">
+  <link rel="stylesheet" href="styles.css?tour=3">
   <title>Cadence · Typing practice in your terminal</title>
   <meta name="description" content="An offline typing trainer for Linux and WSL2. Practise words, numbers and prose in 15 minutes. Your history stays on your machine.">
   <meta property="og:type" content="website">
@@ -97,7 +97,7 @@
         <p class="demo words">The cursor marks the next letter. Words you miss come back for another try.<code>cadence --track words --minutes 5</code></p>
         <p class="demo numbers">Type each entry as written, then press Enter. Use <code>--track number-row</code> for the digits above the letters.<code>cadence --track numpad --minutes 5</code></p>
         <p class="demo prose">Practise capital letters, spaces and punctuation in a continuous passage.<code>cadence --track prose --minutes 5</code></p>
-        <p class="demo code">Type the indentation and press Enter for each newline. Switch to <code>code-shell</code> for shell snippets.<code>cadence --pack code-rust --minutes 5</code></p>
+        <p class="demo code">Type each space and press Enter for a new line. Practise Rust or shell in your daily routine, or try a separate session. Nothing runs.<code>cadence --pack code-rust --coach --minutes 5</code></p>
         <p class="demo text">Import a local file, then practise it separately from your daily results.<code>cadence import notes.txt --name notes<br>cadence --pack notes --minutes 5</code></p>
         <p class="demo review">Your first attempt at each position counts, even after a correction. <a href="#score-title">See a worked example ↓</a></p>
       </div>
@@ -117,6 +117,7 @@
       <li>Prose <time datetime="PT3M">3 min</time></li>
       <li>Review <time datetime="PT1M">1 min</time></li>
     </ol>
+    <p>Want to practise code too? On Today, press <kbd>s</kbd> and set <strong>programming</strong> to Rust, shell or alternate. With the keypad on, two minutes of the fifteen go to code. <a href="changelog.html#rc.5">How programming practice works</a>.</p>
   </section>
 
   <section class="section split" aria-labelledby="score-title">
@@ -135,7 +136,7 @@
   <section id="install" class="section split" aria-labelledby="install-title">
     <div><p class="eyebrow">Linux x86_64 &amp; WSL2</p><h2 id="install-title">Install Cadence.</h2><p class="preview">Unsigned development preview</p></div>
     <div class="stack">
-      <p><strong>Upgrading from RC.3 or earlier?</strong> Back up first with your current version: <code>cadence backup --output ~/cadence-before-pairs.sqlite3</code>. Older versions can’t open an upgraded profile. <a href="changelog.html#rc.4">How to go back</a>.</p>
+      <p><strong>Upgrading from RC.4 or earlier?</strong> Back up first with your current version: <code>cadence backup --output ~/cadence-before-code.sqlite3</code>. Older versions can’t open an upgraded profile. <a href="changelog.html#rc.5">How to go back</a>.</p>
       <pre class="cmd"><code>curl -fsSL https://cadence-typing.github.io/install.sh | sh</code></pre>
       <p>The installer checks the latest GitHub release against <code>SHA256SUMS</code>, installs to <code>~/.local/lib/cadence/</code> and links <code>~/.local/bin/cadence</code>. No <code>sudo</code> required. Checksums detect corruption; they are not signatures.</p>
       <p>Run <code>cadence</code> in a terminal at least 60 columns wide and 18 rows high. Use <code>cadence --theme light</code> for a light background.</p>

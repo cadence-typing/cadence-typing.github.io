@@ -111,6 +111,7 @@ mark, .status b { background: var(--accent); color: var(--term); }
 .score li:nth-child(4) { border-color: #976e65; }
 .score li:nth-child(5) { border-color: #547585; }
 .score time { display: block; letter-spacing: 0; margin-top: .25rem; }
+.score + p { max-width: 70ch; margin-top: 2rem; }
 .example { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem; justify-content: space-between; padding-block: .5rem; }
 .example strong { font: 550 .95rem var(--mono); color: var(--moss); }
 .miss { color: var(--danger); text-decoration: line-through; border-color: currentColor; }

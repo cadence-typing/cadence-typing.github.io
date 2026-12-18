@@ -41,6 +41,18 @@
     <p class="lede">The main changes in each release, newest first. Every release so far is an unsigned development preview for Linux x86_64, including WSL2. Complete notes are in <a href="https://github.com/cadence-typing/cadence/blob/main/CHANGELOG.md">CHANGELOG.md</a>; downloads and checksums are on the <a href="https://github.com/cadence-typing/cadence/releases">releases page</a>.</p>
   </section>
 
+  <section class="entry" id="rc.5">
+    <p class="eyebrow"><a href="https://github.com/cadence-typing/cadence/releases/tag/v0.1.0-rc.5">0.1.0-rc.5</a></p>
+    <h2>Two minutes of programming in your daily routine</h2>
+    <ul>
+      <li><strong>Back up before upgrading.</strong> Run <code>cadence backup --output ~/cadence-before-code.sqlite3</code> with your old version. RC.5 upgrades your profile to schema 9. To go back, reinstall the old version and run <code>cadence restore --from ~/cadence-before-code.sqlite3</code>. This brings you back to the day of the backup.</li>
+      <li>Press <kbd>s</kbd> on Today, select <strong>programming</strong> and choose Rust, shell or alternate. Press <kbd>Enter</kbd> to save, then restart. With the keypad on, your usual 15 minutes now include two minutes of code. Today shows the actual time for other plans. Choose <strong>off</strong> for the original routine.</li>
+      <li>For a separate session, try <code>cadence --pack code-rust --coach --minutes 5</code> or use <code>code-shell</code>. Code has its own scores. No snippets run.</li>
+      <li>Start with mixed examples. If you often miss a pair such as <code>::</code>, Cadence can check it, give you a drill and check again on a later day with different examples. Corrections still count. Faster typing with more mistakes doesn’t earn a speed gain.</li>
+      <li>Restoring a backup in RC.5 disables fresh programming checks in that profile. The backup can’t tell which examples you saw afterwards. Ordinary practice and repeatable code still work.</li>
+    </ul>
+  </section>
+
   <section class="entry" id="rc.4">
     <p class="eyebrow"><a href="https://github.com/cadence-typing/cadence/releases/tag/v0.1.0-rc.4">0.1.0-rc.4</a></p>
     <h2>Practise a pair that trips you up</h2>
