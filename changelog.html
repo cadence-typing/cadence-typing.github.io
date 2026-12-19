@@ -41,6 +41,18 @@
     <p class="lede">The main changes in each release, newest first. Every release so far is an unsigned development preview for Linux x86_64, including WSL2. Complete notes are in <a href="https://github.com/cadence-typing/cadence/blob/main/CHANGELOG.md">CHANGELOG.md</a>; downloads and checksums are on the <a href="https://github.com/cadence-typing/cadence/releases">releases page</a>.</p>
   </section>
 
+  <section class="entry" id="rc.6">
+    <p class="eyebrow"><time datetime="2026-12-19">19 December 2026</time> · <a href="https://github.com/cadence-typing/cadence/releases/tag/v0.1.0-rc.6">0.1.0-rc.6</a></p>
+    <h2>Practise Python and TypeScript, and see your progress by language</h2>
+    <ul>
+      <li><strong>Back up before upgrading.</strong> Run <code>cadence backup --output ~/cadence-before-languages.sqlite3</code> with your old version. RC.6 upgrades your profile to schema 10. To go back, reinstall your old version and run <code>cadence restore --from ~/cadence-before-languages.sqlite3</code>. You’ll return to the backup date. If an earlier restore left a <code>.previous</code> file, archive it first.</li>
+      <li>In <strong>programming</strong> settings, choose a language or select <strong>cycle</strong> for Rust → shell → Python → TypeScript. <strong>Alternate</strong> still switches between Rust and shell only. A skipped day or interrupted session doesn’t use a turn.</li>
+      <li>Try <code>cadence --pack code-python --coach --minutes 5</code> for a separate session. You can also use <code>code-typescript</code>, <code>code-rust</code> or <code>code-shell</code>. No code runs.</li>
+      <li>Press <kbd>p</kbd> in Progress. Left and right switch language and daily or standalone practice. Up and down change the pair and context. See first attempts, clean gaps and excluded timings. A drill isn’t a later check, and a faster time alone doesn’t mean you improved.</li>
+      <li>Retired examples can’t be used for another check, even if the session ended before you typed them. A restored profile keeps your history but can’t offer fresh checks. You can still practise.</li>
+    </ul>
+  </section>
+
   <section class="entry" id="rc.5">
     <p class="eyebrow"><time datetime="2026-12-19">19 December 2026</time> · <a href="https://github.com/cadence-typing/cadence/releases/tag/v0.1.0-rc.5">0.1.0-rc.5</a></p>
     <h2>Two minutes of programming in your daily routine</h2>
